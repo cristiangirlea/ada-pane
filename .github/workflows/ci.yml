@@ -1,0 +1,49 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # GitHub's standard hosted runners are free for a public repository; the job skips if the
+    # repository is ever private. Never a self-hosted runner: public contributions must not run
+    # on a maintainer's machines.
+    if: ${{ github.event.repository.private == false }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      # Both checks need no login and call no model; the updater and nonessential traffic are off.
+      CLAUDE_VERSION: 2.1.329
+      DISABLE_AUTOUPDATER: "1"
+      CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: install the CLI
+        run: npm install -g "@anthropic-ai/claude-code@$CLAUDE_VERSION"
+      - name: an empty config folder
+        run: |
+          mkdir -p "$RUNNER_TEMP/claude-config"
+          echo "CLAUDE_CONFIG_DIR=$RUNNER_TEMP/claude-config" >> "$GITHUB_ENV"
+      - run: claude --version
+      - name: validate
+        run: claude plugin validate .
+      - name: test
+        run: claude plugin test .

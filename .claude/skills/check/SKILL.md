@@ -23,5 +23,6 @@ The type-check is not a step here: a fresh clone or worktree lacks the folder it
 `tsc -p .` there writes stray `hooks/*.js`. AGENTS.md says how to run it on a scratch copy; say
 in the PR whether it was run.
 
-The repository has no CI, so this is all that checks a change. This skill does not merge:
+CI runs the same two steps (`.github/workflows/ci.yml`) on Ubuntu, Windows and macOS; run them
+here first. This skill does not merge:
 merging is through the PR, under AGENTS.md's conditions.

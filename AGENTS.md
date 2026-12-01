@@ -17,6 +17,7 @@ and tests. Read it before changing a view; don't reopen its decisions.
 | `types/index.d.ts` | The state contract: `AdaState` and the value types the module imports. |
 | `docs/pane-design.md` | The design spec. |
 | `tsconfig.json` | Extends `.claude-plugin/types/tsconfig.json`, which the engine writes. |
+| `.github/workflows/ci.yml` | Runs both checks on GitHub's hosted Ubuntu, Windows and macOS runners. |
 
 ## Checks
 
@@ -27,9 +28,10 @@ claude plugin validate .
 claude plugin test .
 ```
 
-The repository has no CI workflow and no runner: these two are all that checks a change, and a
-PR says so. The repository is public: a workflow, when one is added, runs on GitHub's runners,
-never on a self-hosted one.
+CI runs the same two on pull requests and pushes to `main`, on GitHub's hosted Ubuntu, Windows
+and macOS runners with the CLI version pinned in `ci.yml`; they need no login and call no model.
+The repository is public: never a self-hosted runner. Moving the pinned CLI version is its own
+change, with both checks run locally on the new version.
 
 **Type-check.** The engine writes `.claude-plugin/types/` (its API, and the `tsconfig.json` ours
 extends) into a folder once it has loaded the mod from there; git ignores it, so a fresh clone or

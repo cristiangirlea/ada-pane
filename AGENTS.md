@@ -85,7 +85,7 @@ that has the folder, copied from a checkout the engine has loaded:
   dropped, at most a line in the PR. Only a defect elsewhere on `main` (its own issue and branch)
   or a maintainer's choice becomes an issue; a follow-up branch files no follow-ups of its own.
 - **Merge only what is tested.** Merge `main` in once before the final checks and review, or for
-  a conflict. Then both checks pass, every added or changed behaviour has a test, the type-check
+  a conflict. Then both checks pass, CI is green on that head, every added or changed behaviour has a test, the type-check
   is clean, the review's defects are fixed and a security read of the diff has nothing open, all
   on the head being merged. What could not be tested is said in the PR and waits for a
   maintainer. Merge through the PR only:

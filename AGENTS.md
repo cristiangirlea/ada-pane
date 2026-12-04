@@ -66,8 +66,8 @@ that has the folder, copied from a checkout the engine has loaded:
   `docs/pane-design.md`; what a person sees or installs updates README.
 - Comments say why, in one line; no issue numbers, dates or history in code. Never name other
   products in code, docs, commits, PRs or issues.
-- A version bump, a tag or a release is a maintainer's step; so are the licence (MIT, `LICENSE`)
-  and an icon.
+- A version bump outside a release prep PR, a tag or a release is a maintainer's step; so are
+  the licence (MIT, `LICENSE`) and an icon.
 
 ## Working rules
 
@@ -98,3 +98,10 @@ that has the folder, copied from a checkout the engine has loaded:
   the repository's git identity: check `git config user.email` first.
 - Tests first, seen failing. Files are LF (`.gitattributes`). Secrets are never read, printed or
   committed. Small diffs: don't restyle what you didn't change. Not sure? Ask, with one proposal.
+- **Changelog and releases.** `CHANGELOG.md` follows Keep a Changelog. A change users get has its
+  line under `## [Unreleased]`, added in one Markdown-only changelog PR after the code PRs merge
+  (one per batch; CI-, test- and internal-docs-only changes skip it). A release, only when a
+  maintainer asks, is a prep PR that moves those lines under `## [X.Y.Z] - YYYY-MM-DD`, leaves
+  Unreleased empty, updates the compare links and every place naming the version, and says "Part
+  of #N", never a closing keyword; after it merges with CI green, a maintainer tags `vX.Y.Z` on that
+  merge commit and the GitHub release notes are that section.
